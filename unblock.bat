@@ -29,7 +29,7 @@ echo   %TARGET%
 echo.
 
 powershell -NoProfile -ExecutionPolicy Bypass -Command ^
-    "$path = '%TARGET%';" ^
+    "$path = $env:TARGET;" ^
     "$files = Get-ChildItem -LiteralPath $path -Recurse -File -ErrorAction SilentlyContinue;" ^
     "$total = $files.Count; $wasBlocked = 0; $unblocked = 0; $errors = 0; $unblockedList = @();" ^
     "foreach ($f in $files) {" ^
